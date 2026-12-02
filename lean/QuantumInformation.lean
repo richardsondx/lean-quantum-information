@@ -25,10 +25,10 @@ fidelity is symmetric, equals 1 on equal states, and lies in
 support hypothesis (Gibbs, in the diagonal class).
 
 The stated layer is the general density matrix class. The
-Uhlmann fidelity class of the bench task lean-qi-fidelity-v2,
-the general von Neumann entropy class, and the Holevo bound
-class are stated as recorded schema forms with named
-parameters. Each one is labelled a recorded schema form in
+Uhlmann fidelity class, a warm-up class of the bench task
+lean-qi-fidelity-v2, the general von Neumann entropy class,
+and the Holevo bound class are stated as recorded schema
+forms with named parameters. Each one is labelled a recorded schema form in
 its docstring. The density matrix layer itself, namely
 matrix square roots and the trace log in Lean, is the GAP
 step. This file does not prove the schema forms.
@@ -43,10 +43,15 @@ the expansion run workspace, file evidence/audit-v1.txt.
 
 The OpenRSI problem class this library records: quantum
 information, 54 Commons problems, 14 of 50 bench problems,
-with the bench task lean-qi-fidelity-v2 (quantum recovery)
-as the named bench item. Codes, entropy, recovery (the
-Fawzi-Renner and Junge et al. class), channels, and capacity
-are the field areas named in the audit notes.
+per the OpenRSI data files tasks.json and
+commons_founding.json, with the bench task
+lean-qi-fidelity-v2 as the named bench item. That bench
+task is the quantitative universal recovery task: the
+Fawzi-Renner bound and the universal recovery map of Junge
+et al. This library states the Uhlmann fidelity class as a
+warm-up class of that task. The recovery theorem itself is
+the G7 gap in GAP.md. Codes, entropy, recovery, channels,
+and capacity are the field areas named in the audit notes.
 
 This file proves the first theorems of the diagonal class.
 It states recorded schema forms of the general classes. It
@@ -86,7 +91,11 @@ noncomputable def fidelity {ι : Type*} [Fintype ι]
 
 /-- The relative entropy in the diagonal class:
 D(p || q) = sum_i p_i log (p_i / q_i). Terms with p_i = 0
-contribute 0. This is a definition in the diagonal class. -/
+contribute 0. Lean division and log give the term value 0
+when q_i = 0 and p_i is above 0. The standard relative
+entropy value there is plus infinity. So this definition
+matches the standard one only under the support condition.
+This is a definition in the diagonal class. -/
 noncomputable def relativeEntropy {ι : Type*} [Fintype ι]
     (p q : ProbDist ι) : ℝ :=
   ∑ i, p.prob i * Real.log (p.prob i / q.prob i)
@@ -144,8 +153,11 @@ noncomputable def uniformDist (ι : Type*) [Fintype ι]
       (Nat.cast_ne_zero.mpr (Fintype.card_pos_iff.mpr
         inferInstance).ne')
 
-/-- A recorded schema form of the Uhlmann fidelity class, the
-bench task lean-qi-fidelity-v2 class. `State` is a parameter,
+/-- A recorded schema form of the Uhlmann fidelity class, a
+warm-up class of the bench task lean-qi-fidelity-v2. The
+bench task itself is the quantitative universal recovery
+task, and the recovery theorem itself is the G7 gap in
+GAP.md. `State` is a parameter,
 the type of general density matrices, and `F` is a parameter,
 the Uhlmann fidelity function on that type. The schema says
 the fidelity of two states lies in [0, 1], is symmetric, and

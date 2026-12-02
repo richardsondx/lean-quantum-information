@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 
-Quantum information in Lean. The library builds the finite diagonal class: states diagonal in a fixed basis, recorded as probability vectors over a finite type. For that class it defines the entropy, the fidelity, the relative entropy, and the mutual information, and it proves the first theorems of the class. It states the general density matrix problem class as recorded schema forms with named parameters: the Uhlmann fidelity class of the bench task lean-qi-fidelity-v2, the general von Neumann entropy class, and the Holevo bound class. Each schema form is labelled as such. The density matrix layer itself, namely matrix square roots and the trace log in Lean, is the GAP step. Lean checks every theorem.
+Quantum information in Lean. The library builds the finite diagonal class: states diagonal in a fixed basis, recorded as probability vectors over a finite type. For that class it defines the entropy, the fidelity, the relative entropy, and the mutual information, and it proves the first theorems of the class. It states the general density matrix problem class as recorded schema forms with named parameters: the Uhlmann fidelity class, a warm-up class of the bench task lean-qi-fidelity-v2, the general von Neumann entropy class, and the Holevo bound class. The bench task lean-qi-fidelity-v2 is the quantitative universal recovery task. The recovery theorem itself is the G7 gap in GAP.md. Each schema form is labelled as such. The density matrix layer itself, namely matrix square roots and the trace log in Lean, is the GAP step. Lean checks every theorem.
 
 ## Part of Physics in Lean
 
@@ -19,7 +19,7 @@ This project is part of [Physics in Lean](https://github.com/richardsondx/physic
 | **THIS PROJECT** |
 | A Tier 1 pilot. It builds on Mathlib v4.36.0. It proves its theorems in the finite diagonal class, and it states the general density matrix class as recorded schema forms. |
 | **ADJACENT** · [Physlib](https://github.com/leanprover-community/physlib) → · [CSLib](https://github.com/leanprover/cslib) → |
-| Physlib is the community physics library in Lean. CSLib is the community computer science library in Lean. This project is separate from both. Physlib holds a start in this field: its ProbabilisticTheory folder holds channels, states, and effects, and its QuantumMechanics folder holds Qubit basics. Physlib holds zero files for density matrices, von Neumann entropy, relative entropy, mutual information, and quantum capacity. This project does not rebuild the Physlib start. |
+| Physlib is the community physics library in Lean. CSLib is the community computer science library in Lean. This project is separate from both. Physlib holds a start in this field: its ProbabilisticTheory folder holds channels, states, and effects, and its QuantumMechanics folder holds Qubit basics. Physlib holds zero files for density matrices, von Neumann entropy, relative entropy, mutual information, error correction, and quantum capacity. This project does not rebuild the Physlib start. |
 
 ## Status
 
@@ -43,7 +43,7 @@ Nine named theorems, all inside the axiom allowlist. Each one depends on exactly
 
 Three statements sit in the same file, stated and not proved:
 
-- `UhlmannFidelityStatement`: a recorded schema form of the Uhlmann fidelity class, the bench task lean-qi-fidelity-v2 class. `State` and `F` are parameters. The schema says the fidelity of two general states lies in [0, 1], is symmetric, and equals 1 only for equal states. The density matrix layer itself is the GAP step.
+- `UhlmannFidelityStatement`: a recorded schema form of the Uhlmann fidelity class, a warm-up class of the bench task lean-qi-fidelity-v2. The bench task itself is the quantitative universal recovery task. The recovery theorem itself is the G7 gap in GAP.md. `State` and `F` are parameters. The schema says the fidelity of two general states lies in [0, 1], is symmetric, and equals 1 only for equal states. The density matrix layer itself is the GAP step.
 - `VonNeumannEntropyStatement`: a recorded schema form of the general von Neumann entropy class. `State`, `S`, `logDim`, `IsPure`, and `IsMaxMixed` are parameters. The schema says the entropy S(ρ) = -tr ρ log ρ is nonnegative, is 0 on pure states, and is logDim on maximally mixed states. The trace log layer is the GAP step.
 - `HolevoBoundStatement`: a recorded schema form of the Holevo bound class, Holevo 1973. `Ensemble`, `accInfo`, and `holevoChi` are parameters. The schema says the accessible information of each ensemble is at most its Holevo quantity.
 
@@ -88,7 +88,7 @@ Every file must pass with exit 0. Every file must have no sorry. Every file may 
 
 ## Prior work
 
-Physlib holds a start in this field, and this project does not rebuild it. Its ProbabilisticTheory folder holds Basic.lean and the folders CStarAlgebra, Channel, Classical, Effect, LocalNet, OrderUnit, State, and Weight: channels, states, and effects at the general probabilistic theory level. Its QuantumMechanics/HilbertSpaces/Qubit folder holds Basic.lean and Gates (Hadamard, Pauli, Phase): Qubit basics. Physlib holds zero files for DensityMatrix, relative entropy, mutual information, error correction, and quantum capacity. Mathlib holds zero files for those terms as well. Its entropy files are binary entropy, a log helper, and dynamical entropy. This project is the first Lean library in either collection that builds the diagonal class of quantum information and states the general density matrix class. The audit is in the expansion run workspace, file evidence/audit-v1.txt.
+Physlib holds a start in this field, and this project does not rebuild it. Its ProbabilisticTheory folder holds Basic.lean and the folders CStarAlgebra, Channel, Classical, Effect, LocalNet, OrderUnit, State, and Weight: channels, states, and effects at the general probabilistic theory level. Its QuantumMechanics/HilbertSpaces/Qubit folder holds Basic.lean and Gates (Hadamard, Pauli, Phase): Qubit basics. Physlib holds zero files for density matrices, von Neumann entropy, relative entropy, mutual information, error correction, and quantum capacity. Mathlib holds zero files for those terms as well. Its entropy files are binary entropy, a log helper, and dynamical entropy. No Physlib or Mathlib library in the audit builds the diagonal class or states the general density matrix class. The audit is in the expansion run workspace, file evidence/audit-v1.txt.
 
 ## Citing the project
 
